@@ -1,0 +1,16 @@
+{
+  "file": "/media/kipka-colyseus-backend-cover.webp",
+  "model": "gpt-image-2.6-sunburst",
+  "requested_quality": "high",
+  "requested_size": "1280x720",
+  "actual_resolution": "1280x720",
+  "generation_time_ms": 34798,
+  "generation_time_seconds": 34.8,
+  "response_format": "b64_json",
+  "output_format": "webp",
+  "file_size_bytes": 62470,
+  "file_size_kb": 61.0,
+  "postprocess": "WebP quality 78",
+  "prompt": "Landscape editorial article cover, 1280 by 720. A single intimate tabletop party-game scene viewed from a slightly elevated three-quarter angle: six simple empty chairs arranged around one circular pale-wood table, six small anonymous colored seat tokens, two face-down role cards, and one elegant central hourglass as the unmistakable focal point. The table suggests a shared multiplayer room and one authoritative host without showing any architecture diagram. Quiet premium semi-realistic illustration with tactile matte wood and paper, soft natural daylight, restrained Qingshan Lake Light palette: warm mist-white, lake teal, cypress green, distant gray-blue atmosphere, very small warm dawn accent. Keep every object inside a generous central safe area, with open breathing room at the left and top for a responsive blog crop. No people, no computer screens, no charts, no arrows, no nodes, no technical labels, no text, no letters, no watermark, no logos, no platform brand marks, no neon.",
+  "created_at": "2026-11-30T02:23:51+0800"
+}
