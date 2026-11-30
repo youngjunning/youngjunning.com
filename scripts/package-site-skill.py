@@ -1,4 +1,6 @@
 """Package a site reader wrapper and its canonical, vendored read-only core."""
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
