@@ -1,0 +1,16 @@
+{
+  "file": "/media/6dd3719ac381786c-kipka-architecture.svg",
+  "format": "svg",
+  "resolution": "1600x900",
+  "model": "deterministic SVG; no image model",
+  "style": "Qingshan Lake Light",
+  "purpose": "Show the proposed client, game-server, voice, and persistence boundaries",
+  "validation": {
+    "date": "2026-12-02",
+    "staticSvgLayout": "passed",
+    "renderedArchitectureLayout": "passed",
+    "nodes": 8,
+    "edges": 7,
+    "fullSizeAnd900pxPreview": "visually reviewed"
+  }
+}

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Kipka 目标架构：游戏状态和实时语音走两条链路</title>
+  <desc id="desc">同一个 Android 安装包中，Compose 和会话层位于主进程，Unity 游戏场景位于独立进程。Unity 通过 IPC 将操作交给会话层；会话层与 Colyseus 通信，Colyseus 持久化到 PostgreSQL。Agora Android SDK 与 Agora RTC 网络传输语音。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #183B40; }
+    .title { font-size: 42px; font-weight: 600; }
+    .subtitle { font-size: 23px; fill: #4D676B; }
+    .node-title { font-size: 27px; font-weight: 600; }
+    .node-body { font-size: 21px; fill: #4D676B; }
+    .edge-label { font-size: 18px; fill: #286B66; font-weight: 600; }
+    .media-label { fill: #536F80; }
+    .line { fill: none; stroke: #2E948A; stroke-width: 4; stroke-linecap: butt; stroke-linejoin: round; }
+    .media-line { stroke: #65849A; }
+    .arrow { fill: #2E948A; }
+    .media-arrow { fill: #65849A; }
+  </style>
+  <rect width="1600" height="900" fill="#F4F6F1"/>
+
+  <g data-layout-text="figure-title" data-layout-role="title"><text class="title" x="70" y="100">Kipka 的目标架构：状态与声音分流</text></g>
+  <g data-layout-text="figure-subtitle" data-layout-role="subtitle"><text class="subtitle" x="70" y="148">目标设计，非已交付功能；同包切换之外的联网与语音仍待接入</text></g>
+
+  <rect data-layout-node="compose" x="70" y="230" width="270" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="compose-copy" data-node-ref="compose">
+    <text class="node-title" x="95" y="282">Compose 页面</text>
+    <text class="node-body" x="95" y="325">Android 主进程</text>
+    <text class="node-body" x="95" y="357">登录 · 发现 · 社交</text>
+  </g>
+
+  <rect data-layout-node="session" x="460" y="230" width="270" height="170" rx="22" fill="#DCEFEB" stroke="#2E948A" stroke-width="2"/>
+  <g data-layout-text="session-copy" data-node-ref="session">
+    <text class="node-title" x="485" y="282">会话协调层</text>
+    <text class="node-body" x="485" y="325">登录态 · 房间快照</text>
+    <text class="node-body" x="485" y="357">Colyseus 连接</text>
+  </g>
+
+  <rect data-layout-node="colyseus" x="850" y="230" width="270" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="colyseus-copy" data-node-ref="colyseus">
+    <text class="node-title" x="875" y="282">Colyseus</text>
+    <text class="node-body" x="875" y="325">HTTP · PartyRoom</text>
+    <text class="node-body" x="875" y="357">规则裁决 · Token</text>
+  </g>
+
+  <rect data-layout-node="postgres" x="1240" y="230" width="290" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="postgres-copy" data-node-ref="postgres">
+    <text class="node-title" x="1265" y="282">PostgreSQL</text>
+    <text class="node-body" x="1265" y="325">账号 · 结算</text>
+    <text class="node-body" x="1265" y="357">举报与审计事实</text>
+  </g>
+
+  <rect data-layout-node="unity" x="70" y="550" width="270" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="unity-copy" data-node-ref="unity">
+    <text class="node-title" x="95" y="602">Unity 游戏房</text>
+    <text class="node-body" x="95" y="645">独立 :Unity 进程</text>
+    <text class="node-body" x="95" y="677">3D 角色 · 玩法 UI</text>
+  </g>
+
+  <rect data-layout-node="agora-sdk" x="460" y="550" width="270" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="agora-sdk-copy" data-node-ref="agora-sdk">
+    <text class="node-title" x="485" y="602">Agora SDK</text>
+    <text class="node-body" x="485" y="645">Android 主进程</text>
+    <text class="node-body" x="485" y="677">采音 · 播放 · 静音</text>
+  </g>
+
+  <rect data-layout-node="agora-rtc" x="850" y="550" width="270" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="agora-rtc-copy" data-node-ref="agora-rtc">
+    <text class="node-title" x="875" y="602">Agora RTC</text>
+    <text class="node-body" x="875" y="645">只传实时语音</text>
+    <text class="node-body" x="875" y="677">不裁决游戏</text>
+  </g>
+
+  <rect data-layout-node="other-players" x="1240" y="550" width="290" height="170" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="other-players-copy" data-node-ref="other-players">
+    <text class="node-title" x="1265" y="602">其他玩家设备</text>
+    <text class="node-body" x="1265" y="645">收听 / 发言</text>
+    <text class="node-body" x="1265" y="677">同一语音频道</text>
+  </g>
+
+  <path class="line" data-layout-edge="compose-session" data-from="compose" data-to="session" data-flow="right" d="M365 315 H420"/>
+  <path class="arrow" data-arrow-for="compose-session" d="M420 308 L432 315 L420 322 Z"/>
+  <g data-layout-label="compose-session-label" data-edge-ref="compose-session"><text class="edge-label" x="357" y="283">页面状态</text></g>
+
+  <path class="line" data-layout-edge="session-colyseus" data-from="session" data-to="colyseus" data-flow="right" d="M755 315 H810"/>
+  <path class="arrow" data-arrow-for="session-colyseus" d="M810 308 L822 315 L810 322 Z"/>
+  <g data-layout-label="session-colyseus-label" data-edge-ref="session-colyseus"><text class="edge-label" x="747" y="283">业务状态</text></g>
+
+  <path class="line" data-layout-edge="colyseus-postgres" data-from="colyseus" data-to="postgres" data-flow="right" d="M1145 315 H1200"/>
+  <path class="arrow" data-arrow-for="colyseus-postgres" d="M1200 308 L1212 315 L1200 322 Z"/>
+  <g data-layout-label="colyseus-postgres-label" data-edge-ref="colyseus-postgres"><text class="edge-label" x="1148" y="283">持久化</text></g>
+
+  <path class="line" data-layout-edge="unity-session" data-from="unity" data-to="session" data-flow="right" d="M365 635 H400 V370 H420"/>
+  <path class="arrow" data-arrow-for="unity-session" d="M420 363 L432 370 L420 377 Z"/>
+  <g data-layout-label="unity-session-label" data-edge-ref="unity-session"><text class="edge-label" x="350" y="490">IPC</text></g>
+
+  <path class="line media-line" data-layout-edge="session-agora-sdk" data-from="session" data-to="agora-sdk" data-flow="down" d="M595 425 V520"/>
+  <path class="media-arrow" data-arrow-for="session-agora-sdk" d="M588 520 L595 532 L602 520 Z"/>
+  <g data-layout-label="session-agora-sdk-label" data-edge-ref="session-agora-sdk"><text class="edge-label media-label" x="625" y="486">入频道</text></g>
+
+  <path class="line media-line" data-layout-edge="agora-sdk-rtc" data-from="agora-sdk" data-to="agora-rtc" data-flow="right" d="M755 635 H810"/>
+  <path class="media-arrow" data-arrow-for="agora-sdk-rtc" d="M810 628 L822 635 L810 642 Z"/>
+  <g data-layout-label="agora-sdk-rtc-label" data-edge-ref="agora-sdk-rtc"><text class="edge-label media-label" x="747" y="603">语音媒体</text></g>
+
+  <path class="line media-line" data-layout-edge="rtc-other-players" data-from="agora-rtc" data-to="other-players" data-flow="right" d="M1145 635 H1200"/>
+  <path class="media-arrow" data-arrow-for="rtc-other-players" d="M1200 628 L1212 635 L1200 642 Z"/>
+  <g data-layout-label="rtc-other-players-label" data-edge-ref="rtc-other-players"><text class="edge-label media-label" x="1138" y="603">频道分发</text></g>
+
+  <g data-layout-text="figure-note" data-layout-role="note"><text class="subtitle" x="70" y="812">同一 APK、两个进程；游戏操作走 Colyseus，麦克风音频走 Agora。</text></g>
+</svg>

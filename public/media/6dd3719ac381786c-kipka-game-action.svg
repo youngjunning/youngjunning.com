@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">一次投票从 Unity 到服务端裁决，再按权限返回状态</title>
+  <desc id="desc">玩家在 Unity 提交带动作 ID 和阶段 ID 的投票，经 Android 主进程会话层通过 WebSocket 发给 Colyseus。服务端验证身份、阶段、权限和重复动作后裁决；公开席位与阶段广播给全房，秘密词语、身份和夜间信息只发给对应玩家。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #183B40; }
+    .title { font-size: 42px; font-weight: 600; }
+    .subtitle { font-size: 23px; fill: #4D676B; }
+    .node-title { font-size: 27px; font-weight: 600; }
+    .node-body { font-size: 21px; fill: #4D676B; }
+    .edge-label { font-size: 18px; fill: #286B66; font-weight: 600; }
+    .private-label { fill: #7A5B1E; }
+    .line { fill: none; stroke: #2E948A; stroke-width: 4; stroke-linecap: butt; stroke-linejoin: round; }
+    .private-line { stroke: #A68137; }
+    .arrow { fill: #2E948A; }
+    .private-arrow { fill: #A68137; }
+  </style>
+  <rect width="1600" height="900" fill="#F4F6F1"/>
+
+  <g data-layout-text="figure-title" data-layout-role="title"><text class="title" x="70" y="100">一次投票：谁提交、谁裁决、谁能看见</text></g>
+  <g data-layout-text="figure-subtitle" data-layout-role="subtitle"><text class="subtitle" x="70" y="148">服务端权威的目标流程；现有 Unity 本地规则原型不承担联网裁决</text></g>
+
+  <rect data-layout-node="action" x="70" y="320" width="280" height="180" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="action-copy" data-node-ref="action">
+    <text class="node-title" x="95" y="375">Unity 提交动作</text>
+    <text class="node-body" x="95" y="420">投票 / 夜间行动</text>
+    <text class="node-body" x="95" y="455">动作 ID · 阶段 ID</text>
+  </g>
+
+  <rect data-layout-node="bridge" x="455" y="320" width="280" height="180" rx="22" fill="#DCEFEB" stroke="#2E948A" stroke-width="2"/>
+  <g data-layout-text="bridge-copy" data-node-ref="bridge">
+    <text class="node-title" x="480" y="375">Android 会话层</text>
+    <text class="node-body" x="480" y="420">接收跨进程操作</text>
+    <text class="node-body" x="480" y="455">维护房间连接</text>
+  </g>
+
+  <rect data-layout-node="rules" x="840" y="320" width="290" height="180" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="rules-copy" data-node-ref="rules">
+    <text class="node-title" x="865" y="375">Colyseus 房间</text>
+    <text class="node-body" x="865" y="420">校验资格与阶段</text>
+    <text class="node-body" x="865" y="455">去重并执行规则</text>
+  </g>
+
+  <rect data-layout-node="public-state" x="1240" y="245" width="290" height="150" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="public-state-copy" data-node-ref="public-state">
+    <text class="node-title" x="1265" y="298">全房可见</text>
+    <text class="node-body" x="1265" y="340">席位 · 阶段 · 结果</text>
+    <text class="node-body" x="1265" y="370">公共状态广播</text>
+  </g>
+
+  <rect data-layout-node="private-state" x="1240" y="525" width="290" height="150" rx="22" fill="#FBFCFA" stroke="#D4DFDC" stroke-width="2"/>
+  <g data-layout-text="private-state-copy" data-node-ref="private-state">
+    <text class="node-title" x="1265" y="578">仅对应玩家可见</text>
+    <text class="node-body" x="1265" y="620">自己的词语 / 身份</text>
+    <text class="node-body" x="1265" y="650">私有消息发送</text>
+  </g>
+
+  <path class="line" data-layout-edge="action-bridge" data-from="action" data-to="bridge" data-flow="right" d="M365 410 H415"/>
+  <path class="arrow" data-arrow-for="action-bridge" d="M415 403 L427 410 L415 417 Z"/>
+  <g data-layout-label="action-bridge-label" data-edge-ref="action-bridge"><text class="edge-label" x="378" y="375">IPC</text></g>
+
+  <path class="line" data-layout-edge="bridge-rules" data-from="bridge" data-to="rules" data-flow="right" d="M750 410 H800"/>
+  <path class="arrow" data-arrow-for="bridge-rules" d="M800 403 L812 410 L800 417 Z"/>
+  <g data-layout-label="bridge-rules-label" data-edge-ref="bridge-rules"><text class="edge-label" x="770" y="375">WS</text></g>
+
+  <path class="line" data-layout-edge="rules-public" data-from="rules" data-to="public-state" data-flow="right" d="M1155 365 H1205"/>
+  <path class="arrow" data-arrow-for="rules-public" d="M1205 358 L1217 365 L1205 372 Z"/>
+  <g data-layout-label="rules-public-label" data-edge-ref="rules-public"><text class="edge-label" x="1138" y="333">公开快照</text></g>
+
+  <path class="line private-line" data-layout-edge="rules-private" data-from="rules" data-to="private-state" data-flow="right" d="M1155 455 H1180 V600 H1205"/>
+  <path class="private-arrow" data-arrow-for="rules-private" d="M1205 593 L1217 600 L1205 607 Z"/>
+  <g data-layout-label="rules-private-label" data-edge-ref="rules-private"><text class="edge-label private-label" x="1030" y="558">私有数据</text></g>
+
+  <g data-layout-text="figure-note" data-layout-role="note"><text class="subtitle" x="70" y="778">重复或过期动作由服务端拒绝；Agora 语音不经过这条裁决链路。</text></g>
+</svg>

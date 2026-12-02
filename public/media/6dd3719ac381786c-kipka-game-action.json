@@ -1,0 +1,16 @@
+{
+  "file": "/media/6dd3719ac381786c-kipka-game-action.svg",
+  "format": "svg",
+  "resolution": "1600x900",
+  "model": "deterministic SVG; no image model",
+  "style": "Qingshan Lake Light",
+  "purpose": "Show server-authoritative action adjudication and public/private state delivery",
+  "validation": {
+    "date": "2026-12-02",
+    "staticSvgLayout": "passed",
+    "renderedArchitectureLayout": "passed",
+    "nodes": 5,
+    "edges": 4,
+    "fullSizeAnd900pxPreview": "visually reviewed"
+  }
+}
