@@ -166,6 +166,18 @@
           "preview": "@@ -31,7 +34,10 @@ TaleFrame 的服务端采用一个 Next.js 项目。管理员页面与 API 放\n-| 数据库 | Neon Postgres | 小说信息、章节草稿、正文版本、发布快照 |\n+| 数据库 | Neon Postgres | 小说、章节、发布快照，以及后续加入的读者账号与会话 |\n | 图片存储 | Vercel Blob | 封面文件及其公开访问地址 |\n+| 账号邮件 | Resend，代码已接入、生产未启用 | 邮箱验证和密码重置邮件的投递 |\n@@ -130,2 +138,12 @@ TaleFrame 所在的团队还承载其他项目，这次没有为了一个新 App\n+## 加上邮箱注册后，Resend 应该负责到哪里\n+\n+最初只管理内容时，不需要邮件服务。读者可以匿名阅读；Google 登录接入后，账号身份也不要求 TaleFrame 自己发送邮件。直到要支持自有邮箱注册，问题才变成：用户怎样确认邮箱属于自己，忘记密码后怎样安全找回？这两类是由用户操作触发的事务邮件，不是营销群发。[Resend 对事务邮件的说明](https://resend.com/pricing)\n+\n+TaleFrame 选择让服务端在 Neon 中维护账号、密码哈希、会话和一次性链接令牌的哈希，由 Resend 投递验证与重置邮件。用户从邮件打开链接后，仍由 TaleFrame 服务端校验有效期、单次使用与账号状态；重置密码后旧会话失效。这样替换邮件供应商时，核心账号数据和授权规则仍由应用掌握，但送达率、退信、垃圾邮件和发信额度要单独观察。"
         }
       ]
+    },
+    {
+      "id": "6dd3719ac381786c",
+      "revisions": [
+        {
+          "label": "2863fcb",
+          "date": "2026-12-02",
+          "summary": "补充双进程与语音分流架构图、投票裁决图，并更新同包本地验证边界",
+          "commit": "2863fcb5ba602107f17ca44b9d050d68aef38ab4",
+          "preview": "@@ -10,5 +11,5 @@ cover: \"/media/kipka-colyseus-backend-cover.webp\"\n-Kipka 的 Android App 壳与 Unity 本地玩法原型目前还是两个 APK。要把它们接成一间可联网、可开麦的谁是卧底或狼人杀房间，必须先确定：谁让玩家入座，谁掌握秘密身份，谁推进投票，谁传声音，谁在掉线后恢复对局。3D 角色只回答了其中的画面问题。\n+Kipka 的本地开发构建已把 Android App 壳与 Unity 玩法原型放进同一个 APK：Compose 页面可以启动独立 `:Unity` 进程里的两款本地游戏，再返回 App。这个结果只证明本地切换路径可运行；要把它变成可联网、可开麦的谁是卧底或狼人杀房间，还得确定谁让玩家入座、掌握秘密身份、推进投票、传输声音，并在掉线后恢复对局。3D 角色只回答了其中的画面问题。\n@@ -18,18 +19,7 @@\n-建议的运行链路是：\n+建议的目标架构把游戏状态和声音拆成两条链路：\n+[![Kipka 目标架构：Compose 和 Agora SDK 位于 Android 主进程，Unity 游戏房位于独立进程；游戏状态经会话层交给 Colyseus，语音交给 Agora，持久事实写入 PostgreSQL](/media/6dd3719ac381786c-kipka-architecture.svg)](/media/6dd3719ac381786c-kipka-architecture.svg)\n@@ -37,3 +27,7 @@\n+[![一次投票从 Unity 经 Android 会话层发往 Colyseus，服务端裁决后把公开状态广播给全房，把秘密词语和身份只发给对应玩家](/media/6dd3719ac381786c-kipka-game-action.svg)](/media/6dd3719ac381786c-kipka-game-action.svg)\n… 其余变更可查看完整提交 …"
+        }
+      ]
     }
   ]
 }
