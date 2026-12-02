@@ -3784,6 +3784,38 @@
           "url": "https://www.bilibili.com/video/BV1gHsz6ZE5H"
         }
       ]
+    },
+    {
+      "id": "7541e8f9707a2555",
+      "kind": "resource",
+      "type": "tool",
+      "title": "Google Earth Studio",
+      "url": "https://www.google.com/earth/studio/",
+      "summary": "Google 提供的浏览器端地理影像动画工具，可用 Google Earth 的卫星影像与三维影像制作镜头。",
+      "reason": "明确收藏，供《摇到战场》后续地形镜头方案回看；收藏不表示已在成片中采用。实际使用前需核对用途许可，并按官方要求在画面中保留 Google Earth 及适用影像提供方的署名。",
+      "tags": [
+        "Google Earth Studio",
+        "地理影像",
+        "三维地形",
+        "视频制作"
+      ],
+      "subjects": [
+        "design"
+      ],
+      "attribution": "source",
+      "savedAt": "2026-12-02T20:17+08:00",
+      "selection": "explicit",
+      "visibility": "shared",
+      "sources": [
+        {
+          "label": "Google Earth Studio 官方产品页，2026-12-02 核对工具用途。",
+          "url": "https://www.google.com/earth/studio/"
+        },
+        {
+          "label": "Google Earth Studio 官方 FAQ 与署名说明，2026-12-02 核对使用限制。",
+          "url": "https://www.google.com/earth/studio/faq/"
+        }
+      ]
     }
   ]
 }
