@@ -1,0 +1,25 @@
+.site-directory{border-top:1px solid var(--style-line,#dcd8d0);background:var(--style-page,#faf9f6);color:var(--style-ink,#21201f)}
+.site-directory-inner{max-width:1480px;margin:0 auto;padding:64px clamp(22px,6vw,110px) 72px}
+.site-directory-heading{margin-bottom:40px}
+.site-directory-kicker{display:block;margin-bottom:10px;color:var(--style-accent,#933323);font-size:11px;font-weight:700;letter-spacing:.2em}
+.site-directory-heading h2{margin:0 0 8px;font-size:clamp(24px,2.5vw,32px);font-weight:600}
+.site-directory-heading p{margin:0;color:var(--style-muted,#57534f);font-size:13px}
+.site-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
+.site-directory-group{min-width:0}
+.site-directory-group h3{margin:0 0 20px;color:var(--style-ink,#21201f);font-size:16px;font-weight:650}
+.site-directory-group ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.site-directory-group a{display:inline-flex;align-items:baseline;gap:7px;color:var(--style-muted,#57534f);font-size:14px;line-height:1.7;text-decoration:none;overflow-wrap:anywhere}
+.site-directory-group a span{opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}
+.site-directory-group a:hover,.site-directory-group a:focus-visible{color:var(--style-ink,#21201f);text-decoration:underline;text-underline-offset:4px}
+.site-directory-group a:hover span,.site-directory-group a:focus-visible span{opacity:1;transform:none}
+.site-directory-group a:focus-visible{outline:2px solid var(--style-accent,#933323);outline-offset:4px}
+.sc-site .site-directory{border-color:var(--sc-rule);background:transparent;color:var(--sc-ink)}
+.sc-site .site-directory-inner{padding:48px 0 38px}
+.sc-site .site-directory-kicker{color:var(--sc-red)}
+.sc-site .site-directory-heading h2,.sc-site .site-directory-group h3{color:var(--sc-ink)}
+.sc-site .site-directory-heading p,.sc-site .site-directory-group a{color:var(--sc-muted)}
+.sc-site .site-directory-group a:hover,.sc-site .site-directory-group a:focus-visible{color:var(--sc-red)}
+@media(max-width:850px){.site-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}}
+@media(max-width:500px){.site-directory-inner{padding:44px 22px 50px}.site-directory-heading{margin-bottom:30px}.site-directory-grid{gap:32px 18px}.site-directory-group h3{font-size:14px;margin-bottom:14px}.site-directory-group a{font-size:13px}.sc-site .site-directory-inner{padding:40px 0 32px}}
+@media(prefers-reduced-motion:reduce){.site-directory-group a span{transition:none;transform:none}}
+@media print{.site-directory{display:none}}

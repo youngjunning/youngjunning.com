@@ -12,6 +12,7 @@ import { siteNavigation, type SiteSection } from '@/lib/site-navigation';
 import SiteThemeSwitch from './site-theme-switch';
 import ImagePreview from './lucian/image-preview';
 import SiteVisitStats from './lucian/site-visit-stats';
+import SiteDirectory from './site-directory';
 import { useSurfaceGlow } from './lucian/site-effects';
 import './lucian/site-effects.css';
 import './lucian/lucian-212.css';
@@ -143,7 +144,7 @@ export default function Shell({ children, active = 'library', toolbar }: { child
       <div className="site-header-actions">{toolbar}</div>
       <span className="u212-pg" aria-hidden="true" ref={progressRef} />
     </header>
-    <main className="workspace site-workspace">{children}<footer className="page-footer">让每一次判断，都能回到实践。<div className="site-footer-meta"><SiteVisitStats /><span className="site-footer-label">{siteProfile.siteName} · 记忆与对话</span></div></footer></main>
+    <main className="workspace site-workspace">{children}<SiteDirectory /><footer className="page-footer">让每一次判断，都能回到实践。<div className="site-footer-meta"><SiteVisitStats /><span className="site-footer-label">{siteProfile.siteName} · 记忆与对话</span></div></footer></main>
     <div className="classic-theme-access"><SiteThemeSwitch current="classic" /></div>
     <ImagePreview />
   </div>;
