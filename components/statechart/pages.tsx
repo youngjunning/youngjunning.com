@@ -37,7 +37,6 @@ export function StatechartHome() {
     ['/records', 'I · THE MEMORY', '个人记录', `${records.length} 条经历与判断`],
     ['/blog', 'II · ARTICLES', '文章', `${catalog.documents.length} 篇实践与思考`],
     ['/favorites', 'III · THE COLLECTION', '百宝箱', `${getFavoriteStore().favorites.length} 份资源与笔记`],
-    ['/chat', 'IV · THE CONVERSATION', `和${siteProfile.name}聊聊`, '把问题带来，把出处带走'],
   ];
   const activity = buildSiteActivity({ documents: catalog.documents, records, favorites: getFavoriteStore().favorites });
   const skillEntry = <aside className="sc-reader-entry" aria-labelledby="paper-reader-title"><div><span className="sc-kicker">FOR YOUR AGENT / 读取 SKILL</span><h2 id="paper-reader-title">让你的 Agent 认识{siteProfile.name}。</h2><p>读取经历、文章与百宝箱，回答附来源。</p></div><div className="sc-reader-actions"><a href={readerSkill.archiveUrl} download={`${siteProfile.reader.directory}.zip`}>下载{siteProfile.siteName} Skill ↓</a><Link href="/agent#install">接入说明与 API →</Link></div></aside>;

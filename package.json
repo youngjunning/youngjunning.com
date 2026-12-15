@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run content:prepare && next dev",
-    "build": "npm run wiki:prepare && npm run suggestions:prepare && next build",
+    "build": "npm run wiki:prepare && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "content:check": "node scripts/check-content.mjs && node scripts/check-soft-skills.mjs",

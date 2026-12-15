@@ -5,7 +5,7 @@
 
 import { siteProfile } from '@/lib/site-profile.mjs';
 import Link from 'next/link';
-import { Ellipsis, MessageCircle, Milestone, NotebookPen, Orbit, PackageOpen } from 'lucide-react';
+import { Ellipsis, Milestone, NotebookPen, Orbit, PackageOpen } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import persona from '@/lib/persona';
 import { siteNavigation, type SiteSection } from '@/lib/site-navigation';
@@ -22,7 +22,7 @@ import './lucian/site.css';
 import './lucian/themes.css';
 import './lucian/shell.css';
 
-const icons = { home: Orbit, records: Milestone, library: NotebookPen, favorites: PackageOpen, chat: MessageCircle };
+const icons = { home: Orbit, records: Milestone, library: NotebookPen, favorites: PackageOpen };
 const items = siteNavigation.filter(item => item.primary).map(item => ({ ...item, icon: icons[item.id as keyof typeof icons] }));
 const moreItems = siteNavigation.filter(item => !item.primary).map(item => ({ ...item, mark: item.code.slice(0, 1) }));
 
@@ -144,7 +144,7 @@ export default function Shell({ children, active = 'library', toolbar }: { child
       <div className="site-header-actions">{toolbar}</div>
       <span className="u212-pg" aria-hidden="true" ref={progressRef} />
     </header>
-    <main className="workspace site-workspace">{children}<SiteDirectory /><footer className="page-footer">让每一次判断，都能回到实践。<div className="site-footer-meta"><SiteVisitStats /><span className="site-footer-label">{siteProfile.siteName} · 记忆与对话</span></div></footer></main>
+    <main className="workspace site-workspace">{children}<SiteDirectory /><footer className="page-footer">让每一次判断，都能回到实践。<div className="site-footer-meta"><SiteVisitStats /><span className="site-footer-label">{siteProfile.siteName} · 个人档案</span></div></footer></main>
     <div className="classic-theme-access"><SiteThemeSwitch current="classic" /></div>
     <ImagePreview />
   </div>;

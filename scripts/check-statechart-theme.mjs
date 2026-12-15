@@ -13,12 +13,13 @@ for (const record of records) {
   const detail = await fetch(origin + '/api/records/' + record.id).then(response => response.json());
   assert.deepEqual(detail.record, record, 'record detail and collection snapshots agree');
 }
-const routes = ['/', '/blog', '/records', '/favorites', '/graph', '/chat', '/skills', '/skills/matt', '/agent', ...(catalog.documents[0] ? [catalog.documents[0].url] : []), ...(records[0] ? [`/records/${records[0].id}`] : [])];
+const routes = ['/', '/blog', '/records', '/favorites', '/graph', '/skills', '/skills/matt', '/agent', ...(catalog.documents[0] ? [catalog.documents[0].url] : []), ...(records[0] ? [`/records/${records[0].id}`] : [])];
 for (const route of routes) {
   for (const theme of ['classic', 'statechart', 'xiaoxiang']) {
     const response = await fetch(origin + route, { headers: { Cookie: `zisheng-site-theme=${theme}` } });
     assert.equal(response.status, 200, `${theme} ${route}`);
     const html = await response.text();
+    assert.ok(!html.includes('href="/chat"'), `chat entry retired: ${theme} ${route}`);
     assert.ok(html.includes(`data-theme="${theme}"`), `server preference: ${route}`);
     assert.equal(/class="sc-site"/.test(html), theme === 'statechart', `independent shell: ${route}`);
     assert.equal(/class="[^"]*\bsite-shell\b/.test(html), theme !== 'statechart', `selected page tree: ${route}`);
@@ -34,7 +35,7 @@ for (const cookie of ['', 'zisheng-site-theme=unknown', 'zisheng-visual-style=st
   const html = await fetch(origin, { headers: { Cookie: cookie } }).then(response => response.text());
   assert.ok(html.includes('data-theme="classic"'), 'unknown / palette preference must not select site theme');
 }
-for (const path of ['/docs/0000000000000000', '/records/0000000000000000', '/not-a-route', '/topics', '/okr', '/api/okr']) {
+for (const path of ['/docs/0000000000000000', '/records/0000000000000000', '/not-a-route', '/topics', '/okr', '/api/okr', '/chat', '/api/chat/suggestions']) {
   const missing = await fetch(origin + path, { headers: { Cookie: 'zisheng-site-theme=statechart' } });
   assert.equal(missing.status, 404, path);
   const html = await missing.text();
@@ -45,6 +46,9 @@ for (const path of ['/docs/0000000000000000', '/records/0000000000000000', '/not
   assert.ok(serverRendered || boundaryPayload, `themed 404 payload: ${path}`);
   console.log(`PASS ${path}: ${serverRendered ? 'server HTML' : 'RSC error-boundary payload; browser check pending'}`);
 }
+assert.equal((await fetch(origin + '/api/chat', { method: 'POST' })).status, 404, '/api/chat');
+const sitemap = await fetch(origin + '/sitemap.xml').then(response => response.text());
+assert.ok(!sitemap.includes('/chat</loc>'), 'sitemap omits the chat page');
 for (const asset of ['ticket.png', 'sage.png', 'rose.png', 'paper.png', 'KevinSans-Regular.woff2', 'KevinSans-Bold.woff2', 'KevinSerif-Regular.woff2']) {
   const response = await fetch(origin + '/themes/statechart/' + asset);
   assert.equal(response.status, 200, asset);

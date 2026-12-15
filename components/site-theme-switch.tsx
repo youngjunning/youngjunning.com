@@ -24,7 +24,7 @@ export default function SiteThemeSwitch({ current }: { current: SiteTheme }) {
     document.cookie = `zisheng-site-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
     window.location.reload();
   }
-  return <div className="site-theme-switch" role="group" aria-label="整站主题" title="切换主题会重新加载当前页面；对话仅保留在当前页面">
+  return <div className="site-theme-switch" role="group" aria-label="整站主题" title="切换主题会重新加载当前页面">
     <span>主题</span>
     {themes.map((theme) => <button key={theme.id} type="button" aria-pressed={selected === theme.id} onClick={() => choose(theme.id)}>{theme.label}</button>)}
   </div>;
