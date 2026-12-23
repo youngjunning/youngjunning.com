@@ -2,6 +2,35 @@
   "version": 2,
   "favorites": [
     {
+      "id": "c23066d1176c42b5",
+      "kind": "resource",
+      "type": "reference",
+      "title": "在浏览器中运行 Android 17，并通过 P2P 分享手机状态",
+      "url": "https://weixin.qq.com/sph/AZJjYAc8GN",
+      "summary": "视频号作者“吴忧是个程序员”介绍了一个开源项目。据视频文案，该项目将 Linux 内核编译到浏览器中运行 Android 17，并支持通过 P2P 分享整台手机的状态。",
+      "reason": "供后续回看浏览器内的 Android 运行环境，以及通过 P2P 分享设备状态的用法。",
+      "tags": [
+        "Android",
+        "Linux",
+        "P2P",
+        "视频号"
+      ],
+      "subjects": [
+        "browser",
+        "infra"
+      ],
+      "attribution": "source",
+      "savedAt": "2026-12-23T10:04+08:00",
+      "selection": "explicit",
+      "visibility": "shared",
+      "sources": [
+        {
+          "label": "微信视频号“吴忧是个程序员”，发布于 2026-12-21，依据分享页视频文案整理。",
+          "url": "https://weixin.qq.com/sph/AZJjYAc8GN"
+        }
+      ]
+    },
+    {
       "id": "2c78be5013709257",
       "kind": "resource",
       "type": "reference",
