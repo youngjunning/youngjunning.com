@@ -3816,6 +3816,69 @@
           "url": "https://www.google.com/earth/studio/faq/"
         }
       ]
+    },
+    {
+      "id": "292ec6ed4d7891bf",
+      "kind": "resource",
+      "type": "tool",
+      "title": "腾讯 LoopForge",
+      "url": "https://github.com/Tencent/LoopForge",
+      "summary": "可自部署的编程 Agent 工作流平台，支持把 Agent 执行、脚本、人工审批和产物留存编排到同一流程，并提供 Docker 工作空间。",
+      "reason": "供回看团队如何编排重复的代码交付流程，以及如何在关键节点引入人工审批和留存交付证据。",
+      "tags": [
+        "LoopForge",
+        "编程 Agent",
+        "任务编排",
+        "Docker"
+      ],
+      "subjects": [
+        "agents",
+        "engineering",
+        "infra"
+      ],
+      "attribution": "source",
+      "selection": "explicit",
+      "visibility": "shared",
+      "sources": [
+        {
+          "label": "腾讯 LoopForge 官方代码库与说明",
+          "url": "https://github.com/Tencent/LoopForge"
+        }
+      ],
+      "savedAt": "2026-12-23T09:11+08:00"
+    },
+    {
+      "id": "5a52d8d2398ba114",
+      "kind": "resource",
+      "type": "tool",
+      "title": "ascii.rest",
+      "url": "https://ascii.rest/",
+      "summary": "开源的 ASCII 动画作品库，提供场景、标题、图表、标志和加载动效，并支持将图像转换成 ASCII。官方文档提供网页和 React 的用法。",
+      "reason": "供需要字符画风格的网页回看，可搜寻合适的动效并参考其减少动态效果时的静态帧处理。",
+      "tags": [
+        "ASCII",
+        "字符画",
+        "Web 动效",
+        "UI"
+      ],
+      "subjects": [
+        "design",
+        "browser"
+      ],
+      "attribution": "source",
+      "selection": "explicit",
+      "visibility": "shared",
+      "sources": [
+        {
+          "label": "ascii.rest 官方作品库",
+          "url": "https://ascii.rest/"
+        },
+        {
+          "label": "ascii.rest 官方使用文档",
+          "url": "https://ascii.rest/docs/"
+        }
+      ],
+      "savedAt": "2026-12-23T09:11+08:00"
     }
   ]
 }
