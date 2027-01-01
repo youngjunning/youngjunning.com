@@ -54,4 +54,4 @@ Colyseus 把多人房间作为核心抽象：玩家加入房间，向房间发�
 
 这次选型留下的可复用判断是：**先找出一次完整业务过程里不能分裂的责任，再决定服务放在哪里。** 对内容网站，这个责任可能是发布与读取，Vercel 加托管数据库很顺；对派对游戏，它是一局游戏从开始到结算的唯一状态与裁决。平台的功能可以重叠，责任边界却必须清楚。
 
-> 本文使用 [joyally-writing](https://github.com/youngjunning/joyally-skills/tree/main/skills/writing/joyally-writing) 辅助写作，配图使用 [joyally-image](https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
+> 本文使用 [joyally-writing](https://github.com/youngjunning/joyally-skills/tree/main/skills/writing/joyally-writing) 辅助写作，配图使用 [joyally-image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
