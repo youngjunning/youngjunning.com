@@ -2,6 +2,35 @@
   "version": 2,
   "favorites": [
     {
+      "id": "a1f4c8e6b2d9037a",
+      "kind": "resource",
+      "type": "tool",
+      "title": "OpenMono",
+      "url": "https://github.com/anomalyco/openmono",
+      "summary": "Anomaly 为代码和终端制作的开源等宽字体家族。v1.002 提供 90 个样式、九档字重、五种宽度和代码连字，采用 SIL Open Font License 1.1 发布。",
+      "reason": "明确收藏，供 Joyally Design 和其他项目统一使用代码、终端与演示稿字体；已将 v1.002 接入 Joyally Design 默认代码字体。",
+      "tags": ["OpenMono", "字体", "代码字体", "终端", "Joyally Design", "SIL OFL"],
+      "subjects": ["design", "engineering"],
+      "attribution": "source",
+      "savedAt": "2027-01-02T13:13+08:00",
+      "selection": "explicit",
+      "visibility": "shared",
+      "sources": [
+        {
+          "label": "OpenMono GitHub 仓库，核对字体用途、字形规模和许可证。",
+          "url": "https://github.com/anomalyco/openmono"
+        },
+        {
+          "label": "OpenMono v1.002 release，核对当前下载包和版本。",
+          "url": "https://github.com/anomalyco/openmono/releases/tag/v1.002"
+        },
+        {
+          "label": "OpenMono 官网 Downloads，核对官网发布入口。",
+          "url": "https://openmono.com/"
+        }
+      ]
+    },
+    {
       "id": "c23066d1176c42b5",
       "kind": "resource",
       "type": "reference",
